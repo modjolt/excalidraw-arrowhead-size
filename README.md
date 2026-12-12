@@ -18,7 +18,7 @@ This link is pinned to one exact version (commit `a2309a628313ad182c3c96d4cdbb04
 
 **Before you paste it:**
 - Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, Google Chrome and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
+- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), Google Chrome and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
 - Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
 
 **What it does and doesn't do:** An **Arrowhead size** choice (S / M / L) in the properties panel of a selected arrow. S is half the standard size, L is 1.5×. The choice is saved in the drawing (`customData`), so stock Excalidraw still opens the file. Arrows you don't touch are byte-for-byte as in stock. Three fixed sizes, not a slider; verified on v0.18.1 only. It answers [excalidraw#6712](https://github.com/excalidraw/excalidraw/issues/6712); if Excalidraw ships its own size option, use that. It changes your own local copy of Excalidraw, not excalidraw.com.
