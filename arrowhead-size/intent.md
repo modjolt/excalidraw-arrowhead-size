@@ -1,0 +1,1 @@
+Excalidraw issue #6712 "Arrowheads are too big and cant be changed of size": let me choose a smaller (or larger) arrowhead size per arrow, e.g. "when arrow is selected the option xsmall, small, normal, large, xlarge"; the default size stays exactly as it is today, and the choice is kept in the saved drawing.

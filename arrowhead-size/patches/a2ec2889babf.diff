@@ -1,0 +1,148 @@
+diff --git a/packages/excalidraw/actions/actionProperties.tsx b/packages/excalidraw/actions/actionProperties.tsx
+index 0c2ad3babfb9454fa8ca37bf51a9e62bc10d9fdd..e82e22a6eebebd7a8d2fcd21b78559863764bfa0 100644
+--- a/packages/excalidraw/actions/actionProperties.tsx
++++ b/packages/excalidraw/actions/actionProperties.tsx
+@@ -73,6 +73,8 @@ import {
+ } from "../element";
+ import { mutateElement, newElementWith } from "../element/mutateElement";
+ import { getBoundTextElement } from "../element/textElement";
++import { getArrowheadSizeOption } from "../element/bounds";
++import type { ArrowheadSizeOption } from "../element/bounds";
+ import {
+   isArrowElement,
+   isBoundToContainer,
+@@ -1475,6 +1477,59 @@ const getArrowheadOptions = (flip: boolean) => {
+   ] as const;
+ };
+ 
++export const actionChangeArrowheadSize = register({
++  name: "changeArrowheadSize",
++  label: "Change arrowhead size",
++  trackEvent: false,
++  perform: (elements, appState, value: ArrowheadSizeOption) => {
++    return {
++      elements: changeProperty(elements, appState, (el) => {
++        if (!isLinearElement(el) || !canHaveArrowheads(el.type)) {
++          return el;
++        }
++        // "M" is the standard size: store nothing, as for an untouched arrow
++        const { arrowheadSize, ...rest } = el.customData || {};
++        return newElementWith(
++          el,
++          {
++            customData:
++              value !== "M"
++                ? { ...rest, arrowheadSize: value }
++                : Object.keys(rest).length
++                ? rest
++                : undefined,
++          },
++          // an `undefined` update is not a change by itself
++          arrowheadSize !== undefined,
++        );
++      }),
++      appState,
++      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++    };
++  },
++  PanelComponent: ({ elements, appState, updateData }) => (
++    <fieldset>
++      <legend>{t("labels.arrowheadSize")}</legend>
++      <ButtonIconSelect<ArrowheadSizeOption>
++        group="arrowhead-size"
++        options={[
++          { value: "S", text: t("labels.small"), icon: FontSizeSmallIcon },
++          { value: "M", text: t("labels.medium"), icon: FontSizeMediumIcon },
++          { value: "L", text: t("labels.large"), icon: FontSizeLargeIcon },
++        ]}
++        value={getFormValue<ArrowheadSizeOption>(
++          elements,
++          appState,
++          (element) => getArrowheadSizeOption(element),
++          (element) => canHaveArrowheads(element.type),
++          "M",
++        )}
++        onChange={(value) => updateData(value)}
++      />
++    </fieldset>
++  ),
++});
++
+ export const actionChangeArrowhead = register({
+   name: "changeArrowhead",
+   label: "Change arrowheads",
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4ab48cf7832d09f268965d1f0a4f10a4d7..0d813169f2f16b0e389301b51bb3eb3b821ebba5 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -66,6 +66,7 @@ export type ActionName =
+   | "changeSloppiness"
+   | "changeStrokeStyle"
+   | "changeArrowhead"
++  | "changeArrowheadSize"
+   | "changeArrowType"
+   | "changeOpacity"
+   | "changeFontSize"
+diff --git a/packages/excalidraw/components/Actions.tsx b/packages/excalidraw/components/Actions.tsx
+index cd9120fbc6f893ba9519a499837427dba5a4f7e6..5386e4b4ea59616ecf7278c823dfa0e450b67a66 100644
+--- a/packages/excalidraw/components/Actions.tsx
++++ b/packages/excalidraw/components/Actions.tsx
+@@ -193,6 +193,9 @@ export const SelectedShapeActions = ({
+         targetElements.some((element) => canHaveArrowheads(element.type))) && (
+         <>{renderAction("changeArrowhead")}</>
+       )}
++      {targetElements.some((element) => canHaveArrowheads(element.type)) && (
++        <>{renderAction("changeArrowheadSize")}</>
++      )}
+ 
+       {renderAction("changeOpacity")}
+ 
+diff --git a/packages/excalidraw/element/bounds.ts b/packages/excalidraw/element/bounds.ts
+index 06f977023923a5a74dfe8aaf42fc57190e857716..d045b257e84a6977e87d3e044b35fef2183618d4 100644
+--- a/packages/excalidraw/element/bounds.ts
++++ b/packages/excalidraw/element/bounds.ts
+@@ -557,6 +557,21 @@ export const getArrowheadSize = (arrowhead: Arrowhead): number => {
+   }
+ };
+ 
++/**
++ * Per-arrow arrowhead size, chosen in the properties panel and kept in the
++ * element's `customData.arrowheadSize` ("S" | "M" | "L"). Anything else,
++ * including no value, is "M": the standard size.
++ */
++export const ARROWHEAD_SIZE_SCALE = { S: 0.5, M: 1, L: 1.5 } as const;
++export type ArrowheadSizeOption = keyof typeof ARROWHEAD_SIZE_SCALE;
++
++export const getArrowheadSizeOption = (
++  element: ExcalidrawElement,
++): ArrowheadSizeOption => {
++  const value = element.customData?.arrowheadSize;
++  return value === "S" || value === "L" ? value : "M";
++};
++
+ /** @returns number in degrees */
+ export const getArrowheadAngle = (arrowhead: Arrowhead): Degrees => {
+   switch (arrowhead) {
+@@ -630,7 +645,9 @@ export const getArrowheadPoints = (
+   const nx = (x2 - x1) / distance;
+   const ny = (y2 - y1) / distance;
+ 
+-  const size = getArrowheadSize(arrowhead);
++  const size =
++    getArrowheadSize(arrowhead) *
++    ARROWHEAD_SIZE_SCALE[getArrowheadSizeOption(element)];
+ 
+   let length = 0;
+ 
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797055cb82462fe84e37b1473c260cbce3cb..8a5e6b9374c9403d765e9859d07ef9db0c3d8039 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -37,6 +37,7 @@
+     "sharp": "Sharp",
+     "round": "Round",
+     "arrowheads": "Arrowheads",
++    "arrowheadSize": "Arrowhead size",
+     "arrowhead_none": "None",
+     "arrowhead_arrow": "Arrow",
+     "arrowhead_bar": "Bar",

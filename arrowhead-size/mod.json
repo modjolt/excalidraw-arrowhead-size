@@ -1,0 +1,63 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.22",
+  "id": "arrowhead-size",
+  "title": "Arrowhead size for Excalidraw",
+  "author": "ModJolt",
+  "app": "excalidraw/excalidraw",
+  "upstream": "https://github.com/excalidraw/excalidraw.git",
+  "base": {
+    "ref": "v0.18.1",
+    "sha": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "size-small-large",
+      "run": "node \"$MODJOLT_CHECKS/arrowheads.mjs\" size",
+      "timeout": 300
+    },
+    {
+      "name": "default-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/arrowheads.mjs\" default",
+      "timeout": 300
+    }
+  ],
+  "files": [
+    "packages/excalidraw/actions/actionProperties.tsx",
+    "packages/excalidraw/actions/types.ts",
+    "packages/excalidraw/components/Actions.tsx",
+    "packages/excalidraw/element/bounds.ts",
+    "packages/excalidraw/locales/en.json"
+  ],
+  "guards": [
+    "default-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "size-small-large"
+    ],
+    "guards": [
+      "default-unchanged"
+    ],
+    "on": {
+      "version": "v0.18.1",
+      "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-12"
+    }
+  },
+  "setup": {
+    "install": "corepack yarn install --frozen-lockfile",
+    "test": "node_modules/.bin/vitest run --watch=false packages/excalidraw/element/bounds.test.ts packages/excalidraw/element/elbowArrow.test.tsx packages/excalidraw/tests/data/restore.test.ts packages/excalidraw/actions/actionFlip.test.tsx packages/excalidraw/data/transform.test.ts packages/excalidraw/tests/linearElementEditor.test.tsx packages/excalidraw/tests/excalidraw.test.tsx packages/excalidraw/tests/regressionTests.test.tsx packages/excalidraw/tests/history.test.tsx packages/excalidraw/tests/export.test.tsx packages/excalidraw/tests/contextmenu.test.tsx",
+    "hints": [
+      "package.json has a build script (yarn --cwd ./excalidraw-app build). If the app must be built before it runs: modjolt config build \"npm run build\""
+    ],
+    "run": "cd {copy} && corepack yarn start",
+    "build": "cd excalidraw-app && VITE_APP_DISABLE_SENTRY=true VITE_APP_DISABLE_PREVENT_UNLOAD=true ../node_modules/.bin/vite build --outDir \"$MODJOLT_BUILD/app\" --emptyOutDir > \"$MODJOLT_BUILD/vite-build.log\" 2>&1 || { s=$?; while IFS= read -r l; do echo \"$l\"; done < \"$MODJOLT_BUILD/vite-build.log\"; exit $s; }"
+  },
+  "hash": "3f674b9d2c11636157c148c79d24b317b4dc13ae8b6b080c5286d254123aa1df"
+}
