@@ -8,26 +8,26 @@ Small, medium or large arrowheads, per arrow, in [Excalidraw](https://github.com
 
 ## Try this mod
 
-**Where it works** (ModJolt 0.4.0-rc.2, adding this mod as someone else's code):
+**Where it works** (ModJolt 0.4.0-rc.3, adding this mod as someone else's code):
 
 | System | This mod | How we know |
 |---|---|---|
-| macOS (Apple silicon) | Not supported in 0.4.0-rc.2 | Its checks drive a browser, and on macOS ModJolt starts no browser for someone else's code. After your approval the import stops with the reason; `modjolt abort` leaves the mod out. |
+| macOS (Apple silicon) | Supported, in ModJolt's Linux VM (opt-in) | Its checks drive a browser, which a Mac never starts for someone else's code. With ModJolt's Linux VM (install Lima with `brew install lima`, then run `modjolt vm setup` once: about 0.4 GB, about 3.5 minutes) the import verifies it there, after your approval on the Mac, and labels it VERIFIED (Linux VM on this Mac); verified this way by the maintainers on 2026-12-13. Without the VM the import stops after your approval. |
 | Linux | Verified | In a Debian 13 virtual machine by the maintainers: not on real hardware, not in a desktop session. |
 
 Build notes: Node.js 22. Yarn via Corepack. Builds the app before its checks.
 
-For Linux: paste this into Claude Code on a Linux machine. It was verified in the maintainers' Debian 13 virtual machine only, never on real hardware. On a Mac it stops after your approval (see above).
+Paste this into Claude Code on your Mac (after `brew install lima` and `modjolt vm setup`) or on Linux:
 
 ```text
-Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-arrowhead-size/tree/a2309a628313ad182c3c96d4cdbb04b489ea7be1/arrowhead-size and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.4.0-rc.2 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is 09773da947a08d640c4d4aff7e0b2ada770cc4765cc15750557ea306b13207db. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-arrowhead-size/tree/a2309a628313ad182c3c96d4cdbb04b489ea7be1/arrowhead-size and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.4.0-rc.3 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is 0157dd5af28eb511f6777d3ef3fb35b0e6e86d9928a8ddb3c059999b18410053. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
 ```
 
 This link is pinned to one exact version (commit `a2309a628313ad182c3c96d4cdbb04b489ea7be1`); this page can change, the pinned files can't.
 
 **Before you paste it:**
 - Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on macOS (Apple silicon) or Linux ([see PLATFORMS](https://github.com/modjolt/modjolt/blob/main/docs/PLATFORMS.md)), Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), on Linux also bubblewrap and Chromium from the distribution (not a snap), and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
+- It needs Claude Code on macOS (Apple silicon) or Linux ([see PLATFORMS](https://github.com/modjolt/modjolt/blob/main/docs/PLATFORMS.md)), Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), on Linux also bubblewrap and Chromium from the distribution (not a snap), on a Mac Lima for its Linux VM, and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
 - Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
 
 **What it does and doesn't do:** An **Arrowhead size** choice (S / M / L) in the properties panel of a selected arrow. S is half the standard size, L is 1.5×. The choice is saved in the drawing (`customData`), so stock Excalidraw still opens the file. Arrows you don't touch are byte-for-byte as in stock. Three fixed sizes, not a slider; verified on v0.18.1 only. It answers [excalidraw#6712](https://github.com/excalidraw/excalidraw/issues/6712); if Excalidraw ships its own size option, use that. It changes your own local copy of Excalidraw, not excalidraw.com.
