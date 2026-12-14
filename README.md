@@ -1,45 +1,52 @@
 # Excalidraw arrowhead size
 
-> **Official ModJolt catalog mod.**
+<!-- modjolt:generated start -->
+<img src="images/modjolt-mark.png" alt="ModJolt" width="160">
 
-Small, medium or large arrowheads, per arrow, in [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1**. Medium is exactly today's size.
+**Official ModJolt mod.** Not endorsed by the Excalidraw project.
+
+**On a Mac this is not a native app.** The app runs inside ModJolt's Linux VM. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware.
 
 ![Small, medium (stock) and large arrowheads](images/after-small-medium-large.png)
 
-## Try this mod
+Small, medium or large arrowheads, per arrow, in [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1**. Medium is exactly today's size.
 
-**Where it works** (ModJolt 0.4.0-rc.4, adding this mod as someone else's code):
+## Install
 
-| System | This mod | How we know |
-|---|---|---|
-| macOS (Apple silicon) | Supported, in ModJolt's Linux VM (opt-in) | Its checks drive a browser, which a Mac never starts for someone else's code. With ModJolt's Linux VM (install Lima with `brew install lima`, then run `modjolt vm setup` once: about 0.4 GB, about 3.5 minutes) the import verifies it there, after your approval on the Mac, and labels it VERIFIED (Linux VM on this Mac); verified this way by the maintainers on 2026-12-13. Without the VM the import stops after your approval. |
-| Linux | Verified | In a Debian 13 virtual machine by the maintainers: not on real hardware, not in a desktop session. |
+**1.** Once, in Claude Code:
 
-Build notes: Node.js 22. Yarn via Corepack. Builds the app before its checks.
+```text
+/plugin install modjolt --marketplace modjolt/modjolt
+```
 
-**1. Install ModJolt in Claude Code** (once): `/plugin install modjolt --marketplace modjolt/modjolt`. One plugin brings the skill and the `modjolt` command, pinned to the current release.
-
-**2.** Paste this into Claude Code on your Mac (after `brew install lima` and `modjolt vm setup`) or on Linux:
+**2.** Paste:
 
 ```text
 Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-arrowhead-size/tree/a2309a628313ad182c3c96d4cdbb04b489ea7be1/arrowhead-size and nothing else. Use ModJolt from its Claude Code plugin; if ModJolt is not installed, stop and ask me to run /plugin install modjolt --marketplace modjolt/modjolt first. Use a fresh copy of the excalidraw version the mod names. Show me what the mod changes and stop for my own approval before any third-party code runs. Then open the working app.
 ```
 
-This link is pinned to one exact version (commit `a2309a628313ad182c3c96d4cdbb04b489ea7be1`); this page can change, the pinned files can't.
+Nothing from the mod runs until you approve it in your own terminal. The link is pinned to commit `a2309a628313ad182c3c96d4cdbb04b489ea7be1`.
 
-**Before you paste it:**
-- Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on macOS (Apple silicon) or Linux ([see PLATFORMS](https://github.com/modjolt/modjolt/blob/main/docs/PLATFORMS.md)), Node.js 22, git, on Linux also bubblewrap and Chromium from the distribution (not a snap), on a Mac Lima for its Linux VM, and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
-- Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
+## What it does and does not do
 
-**What it does and doesn't do:** An **Arrowhead size** choice (S / M / L) in the properties panel of a selected arrow. S is half the standard size, L is 1.5×. The choice is saved in the drawing (`customData`), so stock Excalidraw still opens the file. Arrows you don't touch are byte-for-byte as in stock. Three fixed sizes, not a slider; verified on v0.18.1 only. It answers [excalidraw#6712](https://github.com/excalidraw/excalidraw/issues/6712); if Excalidraw ships its own size option, use that. It changes your own local copy of Excalidraw, not excalidraw.com.
+An **Arrowhead size** choice (S / M / L) in the properties panel of a selected arrow. S is half the standard size, L is 1.5×. The choice is saved in the drawing (`customData`), so stock Excalidraw still opens the file. Arrows you don't touch are byte-for-byte as in stock. Three fixed sizes, not a slider; verified on v0.18.1 only. It answers [excalidraw#6712](https://github.com/excalidraw/excalidraw/issues/6712); if Excalidraw ships its own size option, use that. It changes your own local copy of Excalidraw, not excalidraw.com.
 
-**[What it changes, its checks and evidence →](arrowhead-size/README.md)** · **Did it work for you? [Tell us](https://github.com/modjolt/modjolt/issues/new?template=it-worked.yml&title=Worked%3A%20modjolt/excalidraw-arrowhead-size%20on%20%3Csystem%3E)** (two minutes, optional) · Problems with this mod: open an issue here (no tokens, private files or personal drawings). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
+**Create.** Ask Claude to extend this mod and keep these checks. That stays on your machine until you share it.
 
-Made with [ModJolt](https://github.com/modjolt/modjolt), vibe modding: *Make the feature. Keep the change. Share the feature, not the fork.* Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence ([UPSTREAM-LICENSE](arrowhead-size/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
+**Share.** A mod you publish is a community mod under your name. It is not an official ModJolt mod.
 
----
+## Checks and the tested code
 
-**This is a ModJolt mod:** one feature for your own copy of Excalidraw, with the checks that show it works and the exact version it was built on. [ModJolt](https://github.com/modjolt/modjolt) brings game-style modding to the open-source apps you use every day, powered by AI: create features, install and combine other people's mods, share your own, and keep them working as the app evolves.
+| | Application runtime | Check record |
+|---|---|---|
+| macOS | Not a native Mac app. On a Mac the app runs inside ModJolt's Linux VM. | 2026-12-13, in that VM, with ModJolt 0.4.0-rc.3. Code: Excalidraw v0.18.1, mod tree `a2309a628313ad182c3c96d4cdbb04b489ea7be1`. Evidence: `arrowhead-size/images/after-small-medium-large.png` in that tree. Checks: `size-small-large` and `default-unchanged`. |
+| Linux | The app runs on Linux. | Debian 13 virtual machine, not hardware. Date not recorded. Code: Excalidraw v0.18.1, mod tree `a2309a628313ad182c3c96d4cdbb04b489ea7be1`. |
 
-**[More mods in the catalog →](https://github.com/modjolt/modjolt#the-catalog)** · **[Make your own →](https://github.com/modjolt/modjolt#what-would-you-change)** · *Make the feature. Keep the change.*
+Checked with Node.js 22. Yarn via Corepack. Builds the app before its checks.
+
+## Licence
+
+Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence ([UPSTREAM-LICENSE](arrowhead-size/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
+
+Made with [ModJolt](https://github.com/modjolt/modjolt). Make the feature. Keep the change. Share the feature, not the fork.
+<!-- modjolt:generated end -->
