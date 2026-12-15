@@ -5,7 +5,7 @@
 
 **Official ModJolt mod.** Not endorsed by the Excalidraw project.
 
-**On a Mac this is not a native app.** The app runs inside ModJolt's Linux VM. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware.
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware.
 
 ![Small, medium (stock) and large arrowheads](images/after-small-medium-large.png)
 
@@ -39,8 +39,8 @@ An **Arrowhead size** choice (S / M / L) in the properties panel of a selected a
 
 | | Application runtime | Check record |
 |---|---|---|
-| macOS | Not a native Mac app. On a Mac the app runs inside ModJolt's Linux VM. | 2026-12-13, in that VM, with ModJolt 0.4.0-rc.3. Code: Excalidraw v0.18.1, mod tree `a2309a628313ad182c3c96d4cdbb04b489ea7be1`. Evidence: `arrowhead-size/images/after-small-medium-large.png` in that tree. Checks: `size-small-large` and `default-unchanged`. |
-| Linux | The app runs on Linux. | Debian 13 virtual machine, not hardware. Date not recorded. Code: Excalidraw v0.18.1, mod tree `a2309a628313ad182c3c96d4cdbb04b489ea7be1`. |
+| macOS | Native. Installed, built and the feature tried on a Mac, 2026-12-15, with ModJolt 0.4.0-rc.6. | Its checks need a browser and do not run on a Mac when you add the mod. See Linux. |
+| Linux | The app runs on Linux. | Debian 13 virtual machine, not hardware. Date not recorded. Code: Excalidraw v0.18.1, mod tree `a2309a628313ad182c3c96d4cdbb04b489ea7be1`. Evidence: `arrowhead-size/images/after-small-medium-large.png` in that tree. Checks: `size-small-large` and `default-unchanged`. |
 
 Checked with Node.js 22. Yarn via Corepack. Builds the app before its checks.
 
