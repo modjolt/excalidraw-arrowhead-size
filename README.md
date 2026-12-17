@@ -13,6 +13,8 @@
 
 Small, medium or large arrowheads, per arrow, in [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1**. Medium is exactly today's size.
 
+**Asked for in** [excalidraw #6712](https://github.com/excalidraw/excalidraw/issues/6712) ([our answer](https://github.com/excalidraw/excalidraw/issues/6712#issuecomment-7650276230)).
+
 ## Install
 
 **1.** Once, in Claude Code:
